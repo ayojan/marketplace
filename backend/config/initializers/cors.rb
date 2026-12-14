@@ -18,8 +18,10 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
       'http://api.ayoj.test',
       'http://localhost:3000',
       'http://localhost:3001',
+      'http://localhost:8081',
       'http://127.0.0.1:3000',
-      'http://127.0.0.1:3001'
+      'http://127.0.0.1:3001',
+      'http://127.0.0.1:8081'
     ]
     allowed += ENV['ALLOWED_ORIGINS'].split(',').map(&:strip) if ENV['ALLOWED_ORIGINS'].present?
 

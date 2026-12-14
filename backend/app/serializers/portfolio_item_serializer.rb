@@ -39,7 +39,7 @@ class PortfolioItemSerializer < Blueprinter::Base
       begin
         Rails.application.routes.url_helpers.url_for(item.images.first)
       rescue StandardError
-        nil
+        Rails.application.routes.url_helpers.rails_blob_path(item.images.first, only_path: true)
       end
     end
   end

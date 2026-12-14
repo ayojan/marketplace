@@ -34,7 +34,8 @@
 # Indexes
 #
 #  index_vendors_on_business_name           (business_name)
-#  index_vendors_on_business_name_tsvector  (to_tsvector('english'::regconfig, (COALESCE(business_name, ''::character varying))::text)) USING gin
+#  index_vendors_on_business_name_tsvector
+#    (to_tsvector('english'::regconfig, (COALESCE(business_name, ''::character varying))::text)) USING gin
 #  index_vendors_on_coordinates             (latitude,longitude)
 #  index_vendors_on_favorites_count         (favorites_count)
 #  index_vendors_on_location                (location)
@@ -57,7 +58,7 @@ class VendorSerializer < Blueprinter::Base
       begin
         Rails.application.routes.url_helpers.url_for(first_featured.images.first)
       rescue StandardError
-        nil
+        Rails.application.routes.url_helpers.rails_blob_path(first_featured.images.first, only_path: true)
       end
     end
   end
@@ -68,7 +69,7 @@ class VendorSerializer < Blueprinter::Base
       begin
         Rails.application.routes.url_helpers.url_for(first_featured.images.first)
       rescue StandardError
-        nil
+        Rails.application.routes.url_helpers.rails_blob_path(first_featured.images.first, only_path: true)
       end
     end
   end
